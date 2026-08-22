@@ -27,4 +27,10 @@ describe('Suíte de Testes - Validador de Chamados (Service Desk)', () => {
             validarChamado("abcd");
         }).toThrow();
     });
+    test('Deve lançar erro se o título tiver mais de 100 caracteres', ()=>{
+        const titulo = 'a'.repeat(101);
+        expect (() => {
+            validarChamado(titulo);
+        }).toThrow();
+    });
 });
